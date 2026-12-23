@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-core"
+version = "0.1.0"
+description = "Framework-agnostic modular RAG engine (ingestion, embeddings, vector storage, retrieval, generation)"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.7,<3.0",
+    "pydantic-settings>=2.6,<3.0",
+]
+
+[project.optional-dependencies]
+qdrant = ["qdrant-client>=1.12,<2.0"]
+ollama = ["httpx>=0.27,<1.0"]
+openai = ["openai>=1.50,<2.0"]
+huggingface = ["sentence-transformers>=3.0,<4.0"]
+all = [
+    "qdrant-client>=1.12,<2.0",
+    "httpx>=0.27,<1.0",
+    "openai>=1.50,<2.0",
+    "sentence-transformers>=3.0,<4.0",
+]
+dev = ["pytest>=8.0,<9.0", "ruff>=0.8,<1.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,13 +1,24 @@
+# Environment
 .env
+*.local
+
+# Python
 .venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
-data/*
-!data/.gitkeep
-*.db
 dist/
 build/
 *.egg-info/
+
+# Frontend (Node / Vite)
+node_modules/
+frontend/dist/
+frontend/.env
+
+# Local runtime data
+data/*
+!data/.gitkeep
+*.db
